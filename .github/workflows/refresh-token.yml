@@ -1,0 +1,24 @@
+name: instagram-token-refresh
+# 長期トークンは 60 日で切れるため、週 1 回延長して Secret を更新する。
+# 必要：Secret GH_SECRET_PAT（このリポジトリの Secrets を書き換えられる fine-grained トークン）
+on:
+  schedule:
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: refresh
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
+        run: |
+          set -euo pipefail
+          new=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_TOKEN}" | python3 -c 'import json,sys;print(json.load(sys.stdin)["access_token"])')
+          test -n "$new"
+          echo "::add-mask::$new"
+          gh secret set IG_TOKEN --repo "${{ github.repository }}" --body "$new"
+          echo "トークンを更新しました"
