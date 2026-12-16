@@ -42,8 +42,7 @@
    "posts/grp-ball/4.jpg",
    "posts/grp-ball/5.jpg"
   ],
-  "caption_chars": 414,
-  "hold": "price"
+  "caption_chars": 414
  },
  {
   "id": "145773204",
@@ -89,8 +88,7 @@
    "posts/grp-acc/5.jpg",
    "posts/grp-acc/6.jpg"
   ],
-  "caption_chars": 516,
-  "hold": "price"
+  "caption_chars": 516
  },
  {
   "id": "145836689",
@@ -112,7 +110,7 @@
    "posts/154561517/3.jpg",
    "posts/154561517/4.jpg"
   ],
-  "caption_chars": 412
+  "caption_chars": 424
  },
  {
   "id": "145921749",
@@ -140,8 +138,7 @@
    "posts/grp-grip/9.jpg",
    "posts/grp-grip/10.jpg"
   ],
-  "caption_chars": 777,
-  "hold": "price"
+  "caption_chars": 777
  },
  {
   "id": "145920685",
@@ -189,8 +186,7 @@
    "posts/grp-cover/7.jpg",
    "posts/grp-cover/8.jpg"
   ],
-  "caption_chars": 644,
-  "hold": "price"
+  "caption_chars": 644
  },
  {
   "id": "145630858",
@@ -236,8 +232,7 @@
    "posts/grp-wear/5.jpg",
    "posts/grp-wear/6.jpg"
   ],
-  "caption_chars": 542,
-  "hold": "price"
+  "caption_chars": 542
  },
  {
   "id": "147939981",
@@ -281,8 +276,7 @@
    "posts/150111878/3.jpg",
    "posts/150111878/4.jpg"
   ],
-  "caption_chars": 373,
-  "hold": "price"
+  "caption_chars": 373
  },
  {
   "id": "147940061",
@@ -326,8 +320,7 @@
    "posts/150118711/3.jpg",
    "posts/150118711/4.jpg"
   ],
-  "caption_chars": 378,
-  "hold": "price"
+  "caption_chars": 378
  },
  {
   "id": "145838349",
@@ -371,8 +364,7 @@
    "posts/150442770/3.jpg",
    "posts/150442770/4.jpg"
   ],
-  "caption_chars": 400,
-  "hold": "price"
+  "caption_chars": 400
  },
  {
   "id": "145834761",
@@ -1010,8 +1002,7 @@
    "posts/shoulder-bag/3.jpg",
    "posts/shoulder-bag/4.jpg"
   ],
-  "caption_chars": 418,
-  "hold": "price"
+  "caption_chars": 399
  },
  {
   "id": "153816799",
@@ -1033,8 +1024,7 @@
    "posts/minions-shoulder-bag/3.jpg",
    "posts/minions-shoulder-bag/4.jpg"
   ],
-  "caption_chars": 430,
-  "hold": "price"
+  "caption_chars": 411
  },
  {
   "id": "bag-waterproof",
@@ -1045,8 +1035,7 @@
    "posts/bag-waterproof/3.jpg",
    "posts/bag-waterproof/4.jpg"
   ],
-  "caption_chars": 408,
-  "hold": "price"
+  "caption_chars": 389
  },
  {
   "id": "tour-bag",
@@ -1057,8 +1046,7 @@
    "posts/tour-bag/3.jpg",
    "posts/tour-bag/4.jpg"
   ],
-  "caption_chars": 401,
-  "hold": "price"
+  "caption_chars": 381
  },
  {
   "id": "sports-backpack",
@@ -1069,8 +1057,7 @@
    "posts/sports-backpack/3.jpg",
    "posts/sports-backpack/4.jpg"
   ],
-  "caption_chars": 415,
-  "hold": "price"
+  "caption_chars": 395
  },
  {
   "id": "minions-bag",
@@ -1081,8 +1068,7 @@
    "posts/minions-bag/3.jpg",
    "posts/minions-bag/4.jpg"
   ],
-  "caption_chars": 422,
-  "hold": "price"
+  "caption_chars": 403
  },
  {
   "id": "ball-cart",
@@ -1093,8 +1079,7 @@
    "posts/ball-cart/3.jpg",
    "posts/ball-cart/4.jpg"
   ],
-  "caption_chars": 435,
-  "hold": "price"
+  "caption_chars": 415
  },
  {
   "id": "mini-net",
@@ -1105,7 +1090,6 @@
    "posts/mini-net/3.jpg",
    "posts/mini-net/4.jpg"
   ],
-  "caption_chars": 407,
-  "hold": "price"
+  "caption_chars": 387
  }
 ]
