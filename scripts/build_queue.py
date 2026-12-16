@@ -54,11 +54,17 @@ def main():
     ap.add_argument("--start", required=True, help="YYYY-MM-DD（JST）")
     ap.add_argument("--per-day", type=int, default=10)
     ap.add_argument("--luzz-on-base", action="store_true")
+    ap.add_argument("--luzz-private", default="plush-charm", help="BASE で非公開の LUZZ key（カンマ区切り）")
     a = ap.parse_args()
     start = datetime.strptime(a.start, "%Y-%m-%d").replace(tzinfo=JST)
     state = json.loads((ROOT / "state.json").read_text()) if (ROOT / "state.json").exists() else {"posted": {}}
     old = {q["id"]: q for q in json.loads((ROOT / "queue.json").read_text())} if (ROOT / "queue.json").exists() else {}
     base_ids = {p["id"] for p in json.loads((ROOT.parent / "thumbs" / "products.json").read_text())["products"]}
+    # LUZZ 新商品：BASE に公開済みのもの（ぬいぐるみチャームなど非公開は除く）は保留を外す
+    reg = ROOT.parent / "luzz_catalog" / "base_register_result.json"
+    if a.luzz_on_base and reg.exists():
+        public = set(a.luzz_private.split(",")) if a.luzz_private else set()
+        base_ids |= {r["key"] for r in json.loads(reg.read_text()) if r.get("base_item_id") and r["key"] not in public}
 
     queue, it = [], slots(start, a.per_day)
     for pid in order():
