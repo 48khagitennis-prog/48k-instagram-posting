@@ -26,7 +26,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE, STATE = ROOT / "queue.json", ROOT / "state.json"
-HOST, VER = "graph.instagram.com", "v24.0"
+# システムユーザーのトークン（Facebook ログイン経由）は graph.facebook.com、Instagram ログインのトークンは graph.instagram.com
+HOST = os.environ.get("IG_HOST") or "graph.facebook.com"
+VER = "v24.0"
 LIVE = os.environ.get("IG_LIVE") == "1"
 MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "50"))
 JST = timezone(timedelta(hours=9))
