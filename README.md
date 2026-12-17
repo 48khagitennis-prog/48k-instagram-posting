@@ -8,6 +8,9 @@ Instagram の API には予約投稿の機能がないため、GitHub Actions �
 - `posts/<id>/`：投稿画像（JPEG）と `caption.txt`
 - `state.json`：投稿済みの記録。二重投稿を防ぐため、Actions が自動で更新します。
 - `scripts/build_queue.py`：手元で実行し、`thumbs/out` から posts と queue を作り直します。
+- `cta.json`・`scripts/cta.py`：キャプション末尾の導線。BASE の目的別ページ名（はじめての1本／長く使う1本／経験者／大会／ボール／ネット・練習用品。カテゴリに実際に入っている商品だけ）、note・YouTube の「今週の1行」（`weekly`）、迷ったら公式LINE。
+  - 入れ直し：`python3 -I scripts/build_queue.py --captions-only`（予定時刻・本数・画像は変えず、投稿済みは触りません）
+  - 2,200 字・ハッシュタグ 30 個を超えると止まります。
 - `scripts/publish_instagram.py`：Actions が実行する本体です。
   - 既定は dry-run です。リポジトリ変数 `IG_LIVE=1` のときだけ送信します。
 - `.github/workflows/refresh-token.yml`：Instagram のトークン（60 日で失効）を週 1 回延長します。
@@ -17,7 +20,7 @@ Instagram の API には予約投稿の機能がないため、GitHub Actions �
 - 公開の直前に `publishing` と記録します。結果が分からないときは再送しません。
   - 次の実行で、最近の投稿のキャプションと照合します。
   - 見つからなければ `needs_review` にして、人が確認するまで止めます。
-- テスト：`python3 -I tests/test_publish.py`
+- テスト：`python3 -m unittest discover -s tests`
 
 ## 準備（本人が行う）
 1. Instagram をプロアカウント（ビジネス）にします。Facebook ページとの連携は不要です（Instagram ログイン方式）。

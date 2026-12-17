@@ -2,19 +2,25 @@
 """手元で実行：thumbs/out の投稿を JPEG にして posts/ に置き、queue.json を作る。
 
   python3 -I scripts/build_queue.py --start 2026-12-18 --per-day 10
+  python3 -I scripts/build_queue.py --captions-only   # キャプションの導線だけ入れ直す（予定時刻・本数・画像は変えない）
 
 - 投稿順は thumbs/out/index.md の表の順。
 - 時刻は 1 日 per-day 本を 08:00〜21:00 JST に等間隔で割り当てる。
 - LUZZ の新商品（BASE 未登録）は "hold": "base" を付ける。BASE 登録後に外す。
 - 既に state.json で投稿済みの id は queue に残すが、時刻は変えない。
+- キャプション末尾の導線（目的別ページ名・note/YouTube の1行・迷ったら公式LINE）は
+  scripts/cta.py と cta.json で入れる。
 """
 import argparse
 import json
 import re
-import shutil
 import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I でも同じフォルダの cta.py を読む
+from cta import apply_cta, load_config  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 THUMBS = ROOT.parent / "thumbs" / "out"
@@ -30,6 +36,38 @@ def order():
         if m:
             rows.append(m.group(1))
     return rows
+
+
+def luzz_ids():
+    """LUZZ 新商品の key → BASE 商品番号。"""
+    reg = ROOT.parent / "luzz_catalog" / "base_register_result.json"
+    if not reg.exists():
+        return {}
+    return {r["key"]: r["base_item_id"] for r in json.loads(reg.read_text()) if r.get("base_item_id")}
+
+
+def base_id(pid, luzz):
+    return int(pid) if pid.isdigit() else luzz.get(pid)
+
+
+def captions_only():
+    """queue.json の各投稿のキャプションに導線を入れ直す。due・本数・画像・保留は変えない。"""
+    cfg, luzz = load_config(), luzz_ids()
+    queue = json.loads((ROOT / "queue.json").read_text())
+    state = json.loads((ROOT / "state.json").read_text()) if (ROOT / "state.json").exists() else {"posted": {}}
+    changed = 0
+    for q in queue:
+        if q["id"] in state.get("posted", {}):
+            continue  # 投稿済み（公開中・確認待ちを含む）は触らない
+        f = ROOT / "posts" / q["id"] / "caption.txt"
+        old = f.read_text(encoding="utf-8")
+        new = apply_cta(old, q["id"], base_id(q["id"], luzz), cfg, q.get("due"))
+        if new != old:
+            f.write_text(new, encoding="utf-8")
+            changed += 1
+        q["caption_chars"] = len(new.strip())
+    (ROOT / "queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=1) + "\n")
+    print(f"captions: {changed} 本を更新（全 {len(queue)} 本）")
 
 
 def to_jpeg(src: Path, dst: Path):
@@ -51,11 +89,16 @@ def slots(start: datetime, per_day: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", required=True, help="YYYY-MM-DD（JST）")
+    ap.add_argument("--start", help="YYYY-MM-DD（JST）")
     ap.add_argument("--per-day", type=int, default=10)
     ap.add_argument("--luzz-on-base", action="store_true")
     ap.add_argument("--luzz-private", default="plush-charm", help="BASE で非公開の LUZZ key（カンマ区切り）")
+    ap.add_argument("--captions-only", action="store_true", help="キャプションの導線だけ入れ直す")
     a = ap.parse_args()
+    if a.captions_only:
+        return captions_only()
+    if not a.start:
+        ap.error("--start が必要です")
     start = datetime.strptime(a.start, "%Y-%m-%d").replace(tzinfo=JST)
     state = json.loads((ROOT / "state.json").read_text()) if (ROOT / "state.json").exists() else {"posted": {}}
     old = {q["id"]: q for q in json.loads((ROOT / "queue.json").read_text())} if (ROOT / "queue.json").exists() else {}
@@ -66,20 +109,20 @@ def main():
         public = set(a.luzz_private.split(",")) if a.luzz_private else set()
         base_ids |= {r["key"] for r in json.loads(reg.read_text()) if r.get("base_item_id") and r.get("publish", "公開") == "公開" and r["key"] not in public}
 
+    cfg, luzz = load_config(), luzz_ids()
     queue, it = [], slots(start, a.per_day)
     for pid in order():
         src = THUMBS / "ig" / pid
         imgs = sorted(src.glob("*.png"), key=lambda p: int(p.stem))
         if not imgs:
             continue
-        caption = (src / "caption.txt").read_text(encoding="utf-8").strip()
+        caption = (src / "caption.txt").read_text(encoding="utf-8")
         files = []
         for p in imgs:
             dst = ROOT / "posts" / pid / f"{p.stem}.jpg"
             if not dst.exists() or dst.stat().st_mtime < p.stat().st_mtime:
                 to_jpeg(p, dst)
             files.append(f"posts/{pid}/{p.stem}.jpg")
-        shutil.copyfile(src / "caption.txt", ROOT / "posts" / pid / "caption.txt")
         hold = (pid in GROUPS_WITH_NEW_LUZZ and not a.luzz_on_base) or (
             not pid.startswith("grp-") and not pid.isdigit() and pid not in base_ids)
         if pid in state["posted"] and pid in old:
@@ -88,6 +131,12 @@ def main():
             due = None  # 保留中は枠を使わない
         else:
             due = next(it).isoformat()
+        if pid in state["posted"] and (ROOT / "posts" / pid / "caption.txt").exists():
+            caption = (ROOT / "posts" / pid / "caption.txt").read_text(encoding="utf-8")  # 投稿済みは変えない
+        else:
+            caption = apply_cta(caption, pid, base_id(pid, luzz), cfg, due)
+            (ROOT / "posts" / pid / "caption.txt").write_text(caption, encoding="utf-8")
+        caption = caption.strip()
         item = {"id": pid, "due": due, "images": files, "caption_chars": len(caption)}
         if hold:
             # LUZZ 新商品：BASE に載るまで出さない（BASE 登録後に products.json を更新して再実行すると外れる）
