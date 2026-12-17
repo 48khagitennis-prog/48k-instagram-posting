@@ -183,10 +183,9 @@
    "posts/grp-cover/4.jpg",
    "posts/grp-cover/5.jpg",
    "posts/grp-cover/6.jpg",
-   "posts/grp-cover/7.jpg",
-   "posts/grp-cover/8.jpg"
+   "posts/grp-cover/7.jpg"
   ],
-  "caption_chars": 644
+  "caption_chars": 586
  },
  {
   "id": "145630858",
@@ -378,15 +377,15 @@
   "caption_chars": 441
  },
  {
-  "id": "cannon2-minions",
+  "id": "cannon2-candy",
   "due": "2026-12-21T12:20:00+09:00",
   "images": [
-   "posts/cannon2-minions/1.jpg",
-   "posts/cannon2-minions/2.jpg",
-   "posts/cannon2-minions/3.jpg",
-   "posts/cannon2-minions/4.jpg"
+   "posts/cannon2-candy/1.jpg",
+   "posts/cannon2-candy/2.jpg",
+   "posts/cannon2-candy/3.jpg",
+   "posts/cannon2-candy/4.jpg"
   ],
-  "caption_chars": 444
+  "caption_chars": 434
  },
  {
   "id": "145833876",
@@ -422,15 +421,15 @@
   "caption_chars": 432
  },
  {
-  "id": "glider-2026",
+  "id": "cannon2-minions",
   "due": "2026-12-21T18:07:00+09:00",
   "images": [
-   "posts/glider-2026/1.jpg",
-   "posts/glider-2026/2.jpg",
-   "posts/glider-2026/3.jpg",
-   "posts/glider-2026/4.jpg"
+   "posts/cannon2-minions/1.jpg",
+   "posts/cannon2-minions/2.jpg",
+   "posts/cannon2-minions/3.jpg",
+   "posts/cannon2-minions/4.jpg"
   ],
-  "caption_chars": 437
+  "caption_chars": 444
  },
  {
   "id": "145925813",
@@ -466,15 +465,15 @@
   "caption_chars": 437
  },
  {
-  "id": "glider-chris",
+  "id": "cannon2-kfp",
   "due": "2026-12-22T09:27:00+09:00",
   "images": [
-   "posts/glider-chris/1.jpg",
-   "posts/glider-chris/2.jpg",
-   "posts/glider-chris/3.jpg",
-   "posts/glider-chris/4.jpg"
+   "posts/cannon2-kfp/1.jpg",
+   "posts/cannon2-kfp/2.jpg",
+   "posts/cannon2-kfp/3.jpg",
+   "posts/cannon2-kfp/4.jpg"
   ],
-  "caption_chars": 450
+  "caption_chars": 462
  },
  {
   "id": "145925045",
@@ -499,15 +498,15 @@
   "caption_chars": 451
  },
  {
-  "id": "glider-gabby",
+  "id": "glider-2026",
   "due": "2026-12-22T13:47:00+09:00",
   "images": [
-   "posts/glider-gabby/1.jpg",
-   "posts/glider-gabby/2.jpg",
-   "posts/glider-gabby/3.jpg",
-   "posts/glider-gabby/4.jpg"
+   "posts/glider-2026/1.jpg",
+   "posts/glider-2026/2.jpg",
+   "posts/glider-2026/3.jpg",
+   "posts/glider-2026/4.jpg"
   ],
-  "caption_chars": 442
+  "caption_chars": 437
  },
  {
   "id": "145920162",
@@ -532,15 +531,15 @@
   "caption_chars": 460
  },
  {
-  "id": "cannon1",
+  "id": "glider-chris",
   "due": "2026-12-22T18:07:00+09:00",
   "images": [
-   "posts/cannon1/1.jpg",
-   "posts/cannon1/2.jpg",
-   "posts/cannon1/3.jpg",
-   "posts/cannon1/4.jpg"
+   "posts/glider-chris/1.jpg",
+   "posts/glider-chris/2.jpg",
+   "posts/glider-chris/3.jpg",
+   "posts/glider-chris/4.jpg"
   ],
-  "caption_chars": 405
+  "caption_chars": 450
  },
  {
   "id": "145911372",
@@ -562,18 +561,18 @@
    "posts/145911137/3.jpg",
    "posts/145911137/4.jpg"
   ],
-  "caption_chars": 415
+  "caption_chars": 435
  },
  {
-  "id": "cannon1-candy",
+  "id": "glider-gabby",
   "due": "2026-12-23T08:00:00+09:00",
   "images": [
-   "posts/cannon1-candy/1.jpg",
-   "posts/cannon1-candy/2.jpg",
-   "posts/cannon1-candy/3.jpg",
-   "posts/cannon1-candy/4.jpg"
+   "posts/glider-gabby/1.jpg",
+   "posts/glider-gabby/2.jpg",
+   "posts/glider-gabby/3.jpg",
+   "posts/glider-gabby/4.jpg"
   ],
-  "caption_chars": 433
+  "caption_chars": 442
  },
  {
   "id": "145858036",
@@ -598,15 +597,15 @@
   "caption_chars": 449
  },
  {
-  "id": "cannon1-minions",
+  "id": "cannon1",
   "due": "2026-12-23T12:20:00+09:00",
   "images": [
-   "posts/cannon1-minions/1.jpg",
-   "posts/cannon1-minions/2.jpg",
-   "posts/cannon1-minions/3.jpg",
-   "posts/cannon1-minions/4.jpg"
+   "posts/cannon1/1.jpg",
+   "posts/cannon1/2.jpg",
+   "posts/cannon1/3.jpg",
+   "posts/cannon1/4.jpg"
   ],
-  "caption_chars": 445
+  "caption_chars": 405
  },
  {
   "id": "145857243",
@@ -631,15 +630,15 @@
   "caption_chars": 438
  },
  {
-  "id": "cannon1-kfp",
+  "id": "cannon1-candy",
   "due": "2026-12-23T16:40:00+09:00",
   "images": [
-   "posts/cannon1-kfp/1.jpg",
-   "posts/cannon1-kfp/2.jpg",
-   "posts/cannon1-kfp/3.jpg",
-   "posts/cannon1-kfp/4.jpg"
+   "posts/cannon1-candy/1.jpg",
+   "posts/cannon1-candy/2.jpg",
+   "posts/cannon1-candy/3.jpg",
+   "posts/cannon1-candy/4.jpg"
   ],
-  "caption_chars": 462
+  "caption_chars": 433
  },
  {
   "id": "145855772",
@@ -664,15 +663,15 @@
   "caption_chars": 399
  },
  {
-  "id": "inferno-frozen",
+  "id": "cannon1-minions",
   "due": "2026-12-23T21:00:00+09:00",
   "images": [
-   "posts/inferno-frozen/1.jpg",
-   "posts/inferno-frozen/2.jpg",
-   "posts/inferno-frozen/3.jpg",
-   "posts/inferno-frozen/4.jpg"
+   "posts/cannon1-minions/1.jpg",
+   "posts/cannon1-minions/2.jpg",
+   "posts/cannon1-minions/3.jpg",
+   "posts/cannon1-minions/4.jpg"
   ],
-  "caption_chars": 432
+  "caption_chars": 445
  },
  {
   "id": "145853690",
@@ -697,15 +696,15 @@
   "caption_chars": 428
  },
  {
-  "id": "inferno1",
+  "id": "cannon1-kfp",
   "due": "2026-12-24T10:53:00+09:00",
   "images": [
-   "posts/inferno1/1.jpg",
-   "posts/inferno1/2.jpg",
-   "posts/inferno1/3.jpg",
-   "posts/inferno1/4.jpg"
+   "posts/cannon1-kfp/1.jpg",
+   "posts/cannon1-kfp/2.jpg",
+   "posts/cannon1-kfp/3.jpg",
+   "posts/cannon1-kfp/4.jpg"
   ],
-  "caption_chars": 431
+  "caption_chars": 462
  },
  {
   "id": "145629981",
@@ -730,15 +729,15 @@
   "caption_chars": 408
  },
  {
-  "id": "cannon-ex",
+  "id": "inferno-frozen",
   "due": "2026-12-24T15:13:00+09:00",
   "images": [
-   "posts/cannon-ex/1.jpg",
-   "posts/cannon-ex/2.jpg",
-   "posts/cannon-ex/3.jpg",
-   "posts/cannon-ex/4.jpg"
+   "posts/inferno-frozen/1.jpg",
+   "posts/inferno-frozen/2.jpg",
+   "posts/inferno-frozen/3.jpg",
+   "posts/inferno-frozen/4.jpg"
   ],
-  "caption_chars": 412
+  "caption_chars": 432
  },
  {
   "id": "145628225",
@@ -763,15 +762,15 @@
   "caption_chars": 438
  },
  {
-  "id": "tornazo",
+  "id": "inferno1",
   "due": "2026-12-24T19:33:00+09:00",
   "images": [
-   "posts/tornazo/1.jpg",
-   "posts/tornazo/2.jpg",
-   "posts/tornazo/3.jpg",
-   "posts/tornazo/4.jpg"
+   "posts/inferno1/1.jpg",
+   "posts/inferno1/2.jpg",
+   "posts/inferno1/3.jpg",
+   "posts/inferno1/4.jpg"
   ],
-  "caption_chars": 422
+  "caption_chars": 431
  },
  {
   "id": "145623247",
@@ -796,15 +795,15 @@
   "caption_chars": 434
  },
  {
-  "id": "tornazo-shadow",
+  "id": "cannon-ex",
   "due": "2026-12-25T09:27:00+09:00",
   "images": [
-   "posts/tornazo-shadow/1.jpg",
-   "posts/tornazo-shadow/2.jpg",
-   "posts/tornazo-shadow/3.jpg",
-   "posts/tornazo-shadow/4.jpg"
+   "posts/cannon-ex/1.jpg",
+   "posts/cannon-ex/2.jpg",
+   "posts/cannon-ex/3.jpg",
+   "posts/cannon-ex/4.jpg"
   ],
-  "caption_chars": 444
+  "caption_chars": 412
  },
  {
   "id": "145611454",
@@ -829,15 +828,15 @@
   "caption_chars": 407
  },
  {
-  "id": "blade2",
+  "id": "tornazo",
   "due": "2026-12-25T13:47:00+09:00",
   "images": [
-   "posts/blade2/1.jpg",
-   "posts/blade2/2.jpg",
-   "posts/blade2/3.jpg",
-   "posts/blade2/4.jpg"
+   "posts/tornazo/1.jpg",
+   "posts/tornazo/2.jpg",
+   "posts/tornazo/3.jpg",
+   "posts/tornazo/4.jpg"
   ],
-  "caption_chars": 416
+  "caption_chars": 422
  },
  {
   "id": "118200378",
@@ -862,15 +861,15 @@
   "caption_chars": 384
  },
  {
-  "id": "blade2-longyuan",
+  "id": "tornazo-shadow",
   "due": "2026-12-25T18:07:00+09:00",
   "images": [
-   "posts/blade2-longyuan/1.jpg",
-   "posts/blade2-longyuan/2.jpg",
-   "posts/blade2-longyuan/3.jpg",
-   "posts/blade2-longyuan/4.jpg"
+   "posts/tornazo-shadow/1.jpg",
+   "posts/tornazo-shadow/2.jpg",
+   "posts/tornazo-shadow/3.jpg",
+   "posts/tornazo-shadow/4.jpg"
   ],
-  "caption_chars": 451
+  "caption_chars": 444
  },
  {
   "id": "118203123",
@@ -895,15 +894,15 @@
   "caption_chars": 448
  },
  {
-  "id": "sandblasted",
+  "id": "blade2",
   "due": "2026-12-26T08:00:00+09:00",
   "images": [
-   "posts/sandblasted/1.jpg",
-   "posts/sandblasted/2.jpg",
-   "posts/sandblasted/3.jpg",
-   "posts/sandblasted/4.jpg"
+   "posts/blade2/1.jpg",
+   "posts/blade2/2.jpg",
+   "posts/blade2/3.jpg",
+   "posts/blade2/4.jpg"
   ],
-  "caption_chars": 430
+  "caption_chars": 416
  },
  {
   "id": "149794044",
@@ -928,15 +927,15 @@
   "caption_chars": 421
  },
  {
-  "id": "minions-sandblasted",
+  "id": "blade2-longyuan",
   "due": "2026-12-26T12:20:00+09:00",
   "images": [
-   "posts/minions-sandblasted/1.jpg",
-   "posts/minions-sandblasted/2.jpg",
-   "posts/minions-sandblasted/3.jpg",
-   "posts/minions-sandblasted/4.jpg"
+   "posts/blade2-longyuan/1.jpg",
+   "posts/blade2-longyuan/2.jpg",
+   "posts/blade2-longyuan/3.jpg",
+   "posts/blade2-longyuan/4.jpg"
   ],
-  "caption_chars": 432
+  "caption_chars": 451
  },
  {
   "id": "151160712",
@@ -961,15 +960,15 @@
   "caption_chars": 422
  },
  {
-  "id": "kfp-sandblasted",
+  "id": "sandblasted",
   "due": "2026-12-26T16:40:00+09:00",
   "images": [
-   "posts/kfp-sandblasted/1.jpg",
-   "posts/kfp-sandblasted/2.jpg",
-   "posts/kfp-sandblasted/3.jpg",
-   "posts/kfp-sandblasted/4.jpg"
+   "posts/sandblasted/1.jpg",
+   "posts/sandblasted/2.jpg",
+   "posts/sandblasted/3.jpg",
+   "posts/sandblasted/4.jpg"
   ],
-  "caption_chars": 455
+  "caption_chars": 430
  },
  {
   "id": "151161709",
@@ -994,15 +993,15 @@
   "caption_chars": 403
  },
  {
-  "id": "shoulder-bag",
+  "id": "minions-sandblasted",
   "due": "2026-12-26T21:00:00+09:00",
   "images": [
-   "posts/shoulder-bag/1.jpg",
-   "posts/shoulder-bag/2.jpg",
-   "posts/shoulder-bag/3.jpg",
-   "posts/shoulder-bag/4.jpg"
+   "posts/minions-sandblasted/1.jpg",
+   "posts/minions-sandblasted/2.jpg",
+   "posts/minions-sandblasted/3.jpg",
+   "posts/minions-sandblasted/4.jpg"
   ],
-  "caption_chars": 399
+  "caption_chars": 432
  },
  {
   "id": "153816799",
@@ -1016,8 +1015,30 @@
   "caption_chars": 417
  },
  {
-  "id": "minions-shoulder-bag",
+  "id": "kfp-sandblasted",
   "due": "2026-12-27T09:27:00+09:00",
+  "images": [
+   "posts/kfp-sandblasted/1.jpg",
+   "posts/kfp-sandblasted/2.jpg",
+   "posts/kfp-sandblasted/3.jpg",
+   "posts/kfp-sandblasted/4.jpg"
+  ],
+  "caption_chars": 455
+ },
+ {
+  "id": "shoulder-bag",
+  "due": "2026-12-27T10:53:00+09:00",
+  "images": [
+   "posts/shoulder-bag/1.jpg",
+   "posts/shoulder-bag/2.jpg",
+   "posts/shoulder-bag/3.jpg",
+   "posts/shoulder-bag/4.jpg"
+  ],
+  "caption_chars": 399
+ },
+ {
+  "id": "minions-shoulder-bag",
+  "due": "2026-12-27T12:20:00+09:00",
   "images": [
    "posts/minions-shoulder-bag/1.jpg",
    "posts/minions-shoulder-bag/2.jpg",
@@ -1028,7 +1049,7 @@
  },
  {
   "id": "bag-waterproof",
-  "due": "2026-12-27T10:53:00+09:00",
+  "due": "2026-12-27T13:47:00+09:00",
   "images": [
    "posts/bag-waterproof/1.jpg",
    "posts/bag-waterproof/2.jpg",
@@ -1039,7 +1060,7 @@
  },
  {
   "id": "tour-bag",
-  "due": "2026-12-27T12:20:00+09:00",
+  "due": "2026-12-27T15:13:00+09:00",
   "images": [
    "posts/tour-bag/1.jpg",
    "posts/tour-bag/2.jpg",
@@ -1050,7 +1071,7 @@
  },
  {
   "id": "sports-backpack",
-  "due": "2026-12-27T13:47:00+09:00",
+  "due": "2026-12-27T16:40:00+09:00",
   "images": [
    "posts/sports-backpack/1.jpg",
    "posts/sports-backpack/2.jpg",
@@ -1061,7 +1082,7 @@
  },
  {
   "id": "minions-bag",
-  "due": "2026-12-27T15:13:00+09:00",
+  "due": "2026-12-27T18:07:00+09:00",
   "images": [
    "posts/minions-bag/1.jpg",
    "posts/minions-bag/2.jpg",
@@ -1072,7 +1093,7 @@
  },
  {
   "id": "ball-cart",
-  "due": "2026-12-27T16:40:00+09:00",
+  "due": "2026-12-27T19:33:00+09:00",
   "images": [
    "posts/ball-cart/1.jpg",
    "posts/ball-cart/2.jpg",
@@ -1083,7 +1104,7 @@
  },
  {
   "id": "mini-net",
-  "due": "2026-12-27T18:07:00+09:00",
+  "due": "2026-12-27T21:00:00+09:00",
   "images": [
    "posts/mini-net/1.jpg",
    "posts/mini-net/2.jpg",

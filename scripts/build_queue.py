@@ -64,7 +64,7 @@ def main():
     reg = ROOT.parent / "luzz_catalog" / "base_register_result.json"
     if a.luzz_on_base and reg.exists():
         public = set(a.luzz_private.split(",")) if a.luzz_private else set()
-        base_ids |= {r["key"] for r in json.loads(reg.read_text()) if r.get("base_item_id") and r["key"] not in public}
+        base_ids |= {r["key"] for r in json.loads(reg.read_text()) if r.get("base_item_id") and r.get("publish", "公開") == "公開" and r["key"] not in public}
 
     queue, it = [], slots(start, a.per_day)
     for pid in order():
