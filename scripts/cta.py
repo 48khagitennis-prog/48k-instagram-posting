@@ -2,7 +2,7 @@
 
 計画書（plans/sns_funnel_plan.md §3-3）の型:
   【買い方】
-  ・BASE：プロフィールのリンク →「はじめての1本」から「{商品名}」
+  ・BASE：プロフィールのリンク →「とりあえず買いたい方」から「{商品名}」
   ・LINE：公式LINEに「{商品名}」と送るだけ。同じ価格でご注文いただけます
   ・迷ったら公式LINEで中村（@7aaami3）に相談してください…
   {今週の1行}（note・YouTube の案内。cta.json の weekly）
@@ -76,7 +76,7 @@ def apply_cta(caption, post_id, base_id, cfg, due=None):
         lines[i_base] = f"・BASE：プロフィールのリンク →「{page['name']}」から{target}"
     elif kind == "paddle":
         lines[i_base] = (f"・BASE：プロフィールのリンクから{target}。"
-                         "ほかのパドルは目的別のページ（はじめての1本／長く使う／経験者／大会）で比べられます")
+                         "ほかのパドルは目的別のページ（とりあえず買いたい方／長く使う／経験者／大会）で比べられます")
     else:
         lines[i_base] = f"・BASE：プロフィールのリンクから{target}"
     i_ask = next((i for i, l in enumerate(lines) if l.startswith("・迷ったら")), None)
