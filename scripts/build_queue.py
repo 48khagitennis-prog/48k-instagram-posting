@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """手元で実行：thumbs/out の投稿を JPEG にして posts/ に置き、queue.json を作る。
 
-  python3 -I scripts/build_queue.py --start 2026-12-18 --per-day 10
+  python3 -I scripts/build_queue.py --start 2026-12-19 --times 08:00,12:15,18:30,21:00
   python3 -I scripts/build_queue.py --captions-only   # キャプションの導線だけ入れ直す（予定時刻・本数・画像は変えない）
 
 - 投稿順は thumbs/out/index.md の表の順。
-- 時刻は 1 日 per-day 本を 08:00〜21:00 JST に等間隔で割り当てる。
+- 時刻は --times（既定 08:00,12:15,18:30,21:00 JST・1 日 4 本）の順に割り当てる。
+  --per-day N を付けると従来どおり 08:00〜21:00 に N 本を等間隔で割り当てる。
+- 未投稿の分は、実行した時点より後の枠から詰め直す（過ぎた枠は使わない）。
 - LUZZ の新商品（BASE 未登録）は "hold": "base" を付ける。BASE 登録後に外す。
 - 既に state.json で投稿済みの id は queue に残すが、時刻は変えない。
 - キャプション末尾の導線（目的別ページ名・note/YouTube の1行・迷ったら公式LINE）は
   scripts/cta.py と cta.json で入れる。
 """
+from __future__ import annotations
 import argparse
 import json
 import re
@@ -76,21 +79,32 @@ def to_jpeg(src: Path, dst: Path):
                    check=True, capture_output=True)
 
 
-def slots(start: datetime, per_day: int):
-    first, last = 8 * 60, 21 * 60
-    step = (last - first) / max(per_day - 1, 1)
+DEFAULT_TIMES = "08:00,12:15,18:30,21:00"  # plans/posting_times.md（12/18 に決めた時刻）
+
+
+def day_minutes(times: str | None, per_day: int | None):
+    if per_day:
+        first, last = 8 * 60, 21 * 60
+        step = (last - first) / max(per_day - 1, 1)
+        return [round(first + step * i) for i in range(per_day)]
+    return sorted(int(t[:2]) * 60 + int(t[3:5]) for t in (times or DEFAULT_TIMES).split(","))
+
+
+def slots(start: datetime, minutes: list[int], not_before: datetime | None = None):
     day = start
     while True:
-        for i in range(per_day):
-            m = round(first + step * i)
-            yield day.replace(hour=m // 60, minute=m % 60)
+        for m in minutes:
+            t = day.replace(hour=m // 60, minute=m % 60)
+            if not_before is None or t > not_before:
+                yield t
         day += timedelta(days=1)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", help="YYYY-MM-DD（JST）")
-    ap.add_argument("--per-day", type=int, default=10)
+    ap.add_argument("--times", help=f"投稿時刻（カンマ区切り、既定 {DEFAULT_TIMES}）")
+    ap.add_argument("--per-day", type=int, help="指定すると 08:00〜21:00 に等間隔（旧方式）")
     ap.add_argument("--luzz-on-base", action="store_true")
     ap.add_argument("--luzz-private", default="plush-charm", help="BASE で非公開の LUZZ key（カンマ区切り）")
     ap.add_argument("--captions-only", action="store_true", help="キャプションの導線だけ入れ直す")
@@ -110,7 +124,7 @@ def main():
         base_ids |= {r["key"] for r in json.loads(reg.read_text()) if r.get("base_item_id") and r.get("publish", "公開") == "公開" and r["key"] not in public}
 
     cfg, luzz = load_config(), luzz_ids()
-    queue, it = [], slots(start, a.per_day)
+    queue, it = [], slots(start, day_minutes(a.times, a.per_day), datetime.now(JST))
     for pid in order():
         src = THUMBS / "ig" / pid
         imgs = sorted(src.glob("*.png"), key=lambda p: int(p.stem))
