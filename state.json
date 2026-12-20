@@ -78,9 +78,11 @@
    "due": "2026-12-20T12:15:00+09:00"
   },
   "grp-grip": {
-   "status": "publishing",
-   "container": "18180810010462017",
-   "at": "2026-12-20T22:36:29.736876+09:00"
+   "status": "published",
+   "media_id": "18151161073584372",
+   "permalink": "https://www.instagram.com/p/DhLBuZDj6z-/",
+   "published_at": "2026-12-20T13:37:33+0000",
+   "due": "2026-12-20T18:30:00+09:00"
   }
  }
 }
