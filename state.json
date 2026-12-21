@@ -106,9 +106,11 @@
    "due": "2026-12-21T12:15:00+09:00"
   },
   "grp-cover": {
-   "status": "publishing",
-   "container": "18180907087462017",
-   "at": "2026-12-21T21:19:44.995994+09:00"
+   "status": "published",
+   "media_id": "18132968161886535",
+   "permalink": "https://www.instagram.com/p/DhNdtBzFLy_/",
+   "published_at": "2026-12-21T12:20:28+0000",
+   "due": "2026-12-21T18:30:00+09:00"
   }
  }
 }
