@@ -232,9 +232,11 @@
    "due": "2026-12-25T21:00:00+09:00"
   },
   "cannon2-candy": {
-   "status": "publishing",
-   "container": "18181389328462017",
-   "at": "2026-12-26T08:40:31.405149+09:00"
+   "status": "published",
+   "media_id": "18145825885624921",
+   "permalink": "https://www.instagram.com/p/DhY-wP9Hgdy/",
+   "published_at": "2026-12-25T23:41:00+0000",
+   "due": "2026-12-26T08:00:00+09:00"
   }
  }
 }
