@@ -309,9 +309,11 @@
    "due": "2026-12-28T18:30:00+09:00"
   },
   "glider-2026": {
-   "status": "publishing",
-   "container": "18181709104462017",
-   "at": "2026-12-29T11:07:51.053372+09:00"
+   "status": "published",
+   "media_id": "18201439321397260",
+   "permalink": "https://www.instagram.com/p/Dhg9_r0jQTK/",
+   "published_at": "2026-12-29T02:08:17+0000",
+   "due": "2026-12-28T21:00:00+09:00"
   }
  }
 }
