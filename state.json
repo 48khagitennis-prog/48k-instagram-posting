@@ -351,9 +351,11 @@
    "due": "2026-12-30T08:00:00+09:00"
   },
   "glider-gabby": {
-   "status": "publishing",
-   "container": "18181882645462017",
-   "at": "2026-12-31T03:00:17.476100+09:00"
+   "status": "published",
+   "media_id": "18116318228294892",
+   "permalink": "https://www.instagram.com/p/DhlPzAJEkNS/",
+   "published_at": "2026-12-30T18:00:44+0000",
+   "due": "2026-12-30T12:15:00+09:00"
   }
  }
 }
