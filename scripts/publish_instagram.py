@@ -32,6 +32,7 @@ VER = "v24.0"
 LIVE = os.environ.get("IG_LIVE") == "1"
 MIN_GAP_MIN = int(os.environ.get("MIN_GAP_MIN", "50"))
 JST = timezone(timedelta(hours=9))
+REST_DAYS = {"2027-01-01"}  # この日（日本時間）は、遅れている分も含めて投稿しない
 
 
 def now():
@@ -109,6 +110,9 @@ def main():
     if not reconcile(state):
         return 0
     t = now()
+    if t.astimezone(JST).date().isoformat() in REST_DAYS:
+        print("お休みの日なので投稿しません")
+        return 0
     done = [v for v in state["posted"].values() if v.get("published_at")]
     if done:
         last = max(datetime.fromisoformat(v["published_at"].replace("+0000", "+00:00")) for v in done)
